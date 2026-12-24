@@ -302,6 +302,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           >
             {showTableOfContents && <TableOfContents headings={blogHeadings} />}
             <article className={showTableOfContents ? 'w-full max-w-[48rem] lg:col-start-2' : 'max-w-3xl mx-auto'}>
+            {post.slug === 'spare-telly-honk-launch' && (
+              <aside className="mb-8 border-l-4 border-brand-gold pl-5 text-brand-navy">
+                Dan Cartwright founded Spare Telly, a British clothing label based in Somerset.
+                ScopeSite Ltd (company number 16130355) operates the shop at{' '}
+                <a className="underline underline-offset-4" href="https://sparetelly.com/">https://sparetelly.com/</a>.
+              </aside>
+            )}
             {post.html ? (
               <div
                 className="prose-scopesite"

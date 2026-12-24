@@ -1580,7 +1580,12 @@ export function generateBlogPostingSchema(
   // The launch article describes the range. Commerce belongs on the shop pages.
   if (post.slug === 'spare-telly-honk-launch') {
     const shop = 'https://sparetelly.com/';
-    const brand = { '@type': 'OnlineStore', '@id': shop + '#brand', name: 'Spare Telly', url: shop };
+    const brand = {
+      '@type': 'OnlineStore', '@id': shop + '#brand', name: 'Spare Telly', url: shop,
+      founder: { '@type': 'Person', '@id': BASE_URL + '/#dan-cartwright', name: 'Dan Cartwright' },
+      parentOrganization: { '@id': BASE_URL + '/#organization', '@type': 'Organization', legalName: 'ScopeSite Ltd', identifier: '16130355' },
+      email: 'support@sparetelly.com',
+    };
     const products = [
       { name: 'Honk. black crewneck sweatshirt', url: shop + 'shop/honk/', productGroupID: 'SZ-HONK-01' },
       { name: 'Honk. black T-shirt', url: shop + 'shop/honk/t-shirt/', productGroupID: 'SZ-HONK-TEE-01' },
@@ -1588,7 +1593,8 @@ export function generateBlogPostingSchema(
     schema.about = [
       brand,
       ...products.map(product => ({
-        '@type': 'ProductGroup', '@id': product.url + '#product', ...product, brand, color: 'Black',
+        '@type': 'Thing', '@id': product.url + '#product', name: product.name, url: product.url,
+        identifier: product.productGroupID, mainEntityOfPage: { '@id': product.url + '#webpage' },
       })),
     ];
     schema.isBasedOn = [
