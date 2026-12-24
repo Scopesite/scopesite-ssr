@@ -9,6 +9,18 @@ import {
 
 const URL = 'https://scopesite.co.uk/blog/website-audit-tools-for-beginners';
 
+it('links the Honk. story to the shop and both groups without selling on the blog', () => {
+  const slug = 'spare-telly-honk-launch';
+  const article = generateBlogPostingSchema(post({slug}), 'https://scopesite.co.uk/blog/' + slug);
+  expect(article.about).toMatchObject([
+    {'@id':'https://sparetelly.com/#brand'},
+    {'@id':'https://sparetelly.com/shop/honk/#product'},
+    {'@id':'https://sparetelly.com/shop/honk/t-shirt/#product'},
+  ]);
+  expect(JSON.stringify(article)).not.toContain('"Offer"');
+  expect(JSON.stringify(generateBlogPostingSchema(post(),URL))).not.toContain('sparetelly.com');
+});
+
 function post(overrides: Partial<GhostPost> = {}): GhostPost {
   return {
     id: 'p1',

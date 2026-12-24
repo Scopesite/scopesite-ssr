@@ -149,6 +149,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
     const webPageSchema = {
       ...generateWebPageSchema(schemaTitle, description, pageUrl),
+      ...(post.slug === 'spare-telly-honk-launch' ? {
+        relatedLink: ['https://sparetelly.com/#launch', 'https://sparetelly.com/news',
+          'https://sparetelly.com/shop/honk/', 'https://sparetelly.com/shop/honk/t-shirt/'],
+      } : {}),
       mainEntity: { '@id': `${pageUrl}/#article` },
     };
 

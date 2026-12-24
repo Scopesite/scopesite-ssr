@@ -1577,6 +1577,26 @@ export function generateBlogPostingSchema(
     schema.about = aboutTopics;
   }
 
+  // The launch article describes the range. Commerce belongs on the shop pages.
+  if (post.slug === 'spare-telly-honk-launch') {
+    const shop = 'https://sparetelly.com/';
+    const brand = { '@type': 'OnlineStore', '@id': shop + '#brand', name: 'Spare Telly', url: shop };
+    const products = [
+      { name: 'Honk. black crewneck sweatshirt', url: shop + 'shop/honk/', productGroupID: 'SZ-HONK-01' },
+      { name: 'Honk. black T-shirt', url: shop + 'shop/honk/t-shirt/', productGroupID: 'SZ-HONK-TEE-01' },
+    ];
+    schema.about = [
+      brand,
+      ...products.map(product => ({
+        '@type': 'ProductGroup', '@id': product.url + '#product', ...product, brand, color: 'Black',
+      })),
+    ];
+    schema.isBasedOn = [
+      { '@type': 'CollectionPage', '@id': shop + '#webpage', url: shop, name: 'Honk. by Spare Telly' },
+      { '@type': 'BlogPosting', '@id': shop + 'news#article', url: shop + 'news', name: 'Spare Telly launch story' },
+    ];
+  }
+
   // Add mentions of tools/platforms (only if non-empty)
   // Using Thing type with description to avoid Google Rich Results validation errors
   if (mentions.length > 0) {
